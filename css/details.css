@@ -1,0 +1,77 @@
+/* Project pages: a white opening, one scene on black, then the story in large type. */
+.lead { padding-block: clamp(2.5rem, 8svh, 5rem) var(--space-3xl); }
+.lead .wrap > * { min-width: 0; }
+.lead h1 { font-size: min(var(--text-4xl), (100vw - 2 * var(--gutter)) / var(--ems)); line-height: 0.98; letter-spacing: -0.045em; }
+.lead .lede { max-width: 34ch; margin-top: var(--space-lg); }
+.lead__when { margin-top: var(--space-md); }
+.lead__poster { width: min(100%, var(--full), max(24rem, 118svh * var(--ar)), 66rem); margin: clamp(2rem, 6svh, 3.5rem) auto 0; }
+.lead__poster .poster { border-radius: var(--radius-tile); }
+.lead--type { display: grid; align-content: center; min-height: min(78svh, 50rem); }
+
+.scene canvas, .scene__still { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.scene.is-live .scene__still { display: none; }
+.scene:not(.is-live) canvas { visibility: hidden; }
+/* The still stands where film.js puts the frames on an upright screen. */
+@media (max-aspect-ratio: 1/1) { .scene__still { top: 8%; height: 56%; mask-image: linear-gradient(transparent, black 16%, black 84%, transparent); } }
+.say { position: absolute; inset: auto 0 0; max-width: 18ch; margin-inline: auto; padding: 0 var(--gutter) clamp(2.5rem, 9svh, 5.5rem); box-sizing: content-box; font-size: var(--text-3xl); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; text-align: center; text-wrap: balance; }
+.say--mid { inset: 0; display: grid; align-content: center; padding-block: 0; }
+.say:has(.say__n) { max-width: 62rem; justify-items: center; font-size: min(var(--text-3xl), 10svh); }
+.say__n { display: block; margin-bottom: 0.08em; font-size: clamp(5.5rem, min(26vw, 44svh), 24rem); line-height: 0.95; letter-spacing: -0.055em; }
+.scene__photo { position: absolute; left: 50%; top: 44%; translate: -50% -50%; width: min(44rem, 100% - 2 * var(--gutter), (100svh - var(--head) - 15rem) * 1.4886); }
+.scene__photo .crop { border-radius: var(--radius-tile); }
+.scene__photo ~ .say--low { max-width: 30ch; padding-bottom: clamp(1.75rem, 5svh, 3rem); font-size: var(--text-xl); letter-spacing: -0.025em; }
+@media (min-width: 60rem) {
+  .say--side { inset: 0; display: grid; align-content: center; justify-items: start; box-sizing: border-box; max-width: 80rem; padding: 0 60% 0 var(--gutter); font-size: clamp(2.25rem, 4vw, 4rem); text-align: left; isolation: isolate; }
+  /* Black behind the words, which also hides the edge of the shifted picture. */
+  .say--side::before { content: ""; position: absolute; z-index: -1; inset-block: 0; left: calc(50% - 50vw); width: 52vw; background: linear-gradient(90deg, black 42%, transparent); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .say:not([data-beat^="0 "]), .scene__still { opacity: 0; }
+  .scene__photo { clip-path: inset(0 100% 0 0); }
+}
+/* Reduced motion and no JavaScript: the still, the captions and the photo one under another. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .scene, .scene .pin { height: auto; }
+  .scene .pin { position: relative; top: 0; display: grid; gap: var(--space-3xl); padding-block: var(--space-3xl); }
+  .scene canvas { display: none; }
+  .scene__still { position: static; height: auto; aspect-ratio: 16 / 9; max-height: 80svh; mask-image: none; }
+  .say--side::before { content: none; }
+  .scene .say { position: static; display: block; max-width: 62rem; padding: 0 var(--gutter); text-align: center; }
+  .scene__photo { position: static; margin-inline: auto; translate: none; width: min(44rem, 100% - 2 * var(--gutter)); }
+  .scene__photo, .scene__photo ~ .say--low { order: 1; }
+}
+
+.story h2 { max-width: 14ch; margin-inline: auto; font-size: var(--text-3xl); letter-spacing: -0.035em; text-align: center; }
+.story__text { max-width: 46rem; margin: var(--space-2xl) auto 0; }
+.story__text p { max-width: none; text-wrap: pretty; }
+.story__text p + p { margin-top: var(--space-lg); }
+.story__lead { font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.024em; }
+.story__photo { max-width: 44rem; margin: var(--space-3xl) auto 0; }
+.story__photo--noir { max-width: 72rem; }
+.story__photo .crop { border-radius: var(--radius-tile); }
+.story__photo figcaption { margin-top: var(--space-md); text-align: center; }
+
+.numbers { display: grid; grid-template-columns: repeat(calc(2 * var(--n)), minmax(0, 1fr)); gap: var(--space-lg); margin: var(--space-3xl) 0 0; }
+.numbers .tile { display: flex; flex-direction: column; gap: var(--space-xs); grid-column: span var(--n); padding: var(--space-xl); }
+.numbers dt { font-size: var(--text-lg); font-weight: 500; letter-spacing: -0.018em; color: var(--color-ink-2); }
+.numbers dd { font-size: var(--text-xl); font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+.numbers .numbers__big { container-type: inline-size; grid-column: span 2; flex-direction: column-reverse; align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); text-align: center; }
+.numbers__big dd { font-size: min(12rem, 30cqi); line-height: 0.95; letter-spacing: -0.055em; }
+
+.next { padding-bottom: var(--space-3xl); }
+.next--after { padding-top: var(--space-3xl); }
+.next a { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-2xl); padding: clamp(3rem, 7vw, 6rem) var(--space-lg) 0; text-align: center; text-decoration: none; }
+.next a:focus-visible { outline-offset: -8px; }
+.next__text { display: grid; justify-items: center; gap: var(--space-md); }
+.next__title { font-size: min(var(--text-4xl), (100vw - 2 * var(--gutter) - 2 * var(--space-lg)) / var(--ems)); font-weight: 600; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+.next__poster { width: min(82%, 34rem); max-height: 30rem; border-radius: var(--radius-tile) var(--radius-tile) 0 0; transform-origin: bottom; transition: transform 700ms var(--ease-out); }
+.next__poster img { object-position: top; }
+.next a:hover .next__poster { transform: scale(1.03); }
+.next__text:only-child { padding-bottom: clamp(3rem, 7vw, 6rem); }
+
+@media (max-width: 45rem) {
+  .numbers { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .numbers .tile, .numbers .numbers__big { grid-column: auto; padding-inline: var(--space-lg); }
+  .numbers .tile:not(.numbers__big) { padding-block: var(--space-lg); }
+}
+@media (prefers-reduced-motion: reduce) { .next__poster { transition: none; } }

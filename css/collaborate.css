@@ -1,0 +1,110 @@
+/* Collaborate: one question on a dark stage, your club’s name standing on its floor, a greeting, then the form in a white tile. */
+.scene { --len: 300svh; --stage: 100%; }
+.scene canvas, .scene picture img, .name { position: absolute; inset: 0; display: block; width: 100%; height: var(--stage); pointer-events: none; }
+/* The opening frame as a picture: first paint, no JavaScript, reduced motion. */
+.scene picture img { object-fit: cover; }
+.scene.is-live picture { display: none; }
+.scene:not(.is-live) canvas { visibility: hidden; }
+/* Upright screens show the whole width of the set, as film.js does. The top matches PLACE in join.js. */
+@media (max-aspect-ratio: 1/1) { .scene picture img { top: calc(var(--stage) * 0.155); height: calc(var(--stage) * 0.56); mask-image: linear-gradient(transparent, black 16% 84%, transparent); } }
+.name { overflow: visible; }
+.name text { font-family: var(--font-body); font-weight: 700; text-anchor: middle; fill: url(#lit); white-space: pre; }
+#lit stop { stop-color: var(--color-paper); }
+#lit stop + stop { stop-color: var(--color-mist); }
+#fade stop { stop-color: var(--color-paper); stop-opacity: 0.3; }
+#fade stop + stop { stop-opacity: 0; }
+.ask { position: relative; padding: clamp(1.25rem, 5svh, 3.5rem) var(--gutter) 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-lg); text-align: center; }
+.ask h1 { font-size: clamp(1.875rem, min(1rem + 3.9vw, 8.5svh), 5rem); }
+.ask__row { display: flex; align-items: center; width: min(100%, 34rem); height: 4.25rem; border: 1px solid var(--color-ink-2); border-radius: var(--radius-pill); background: var(--color-night-2); transition: border-color 240ms var(--ease-out); }
+.ask input { flex: 1; min-width: 0; height: 100%; padding: 0 0.5rem 0 1.75rem; border: 0; border-radius: var(--radius-pill); background: transparent; color: inherit; caret-color: var(--color-gold); font: 500 var(--text-xl)/1.4 var(--font-body); letter-spacing: -0.02em; }
+.ask input::placeholder { color: var(--color-mist); opacity: 1; }
+/* The whole pill is the field, so the whole pill shows the focus. */
+.ask__row:has(input:focus-visible) { border-color: var(--color-paper); outline: 2px solid var(--color-paper); }
+.ask input:focus-visible { outline: 0; }
+.ask .btn { height: calc(100% - 1rem); margin-inline-end: 0.5rem; padding-inline: 1.6rem; }
+.ask-note { font-size: var(--text-sm); width: fit-content; margin-inline: auto; padding: 0.4rem 1rem; background: var(--color-black); border-radius: var(--radius); }
+
+/* The greeting takes the question's place, above the name that is already standing there. */
+.meet { position: absolute; inset: clamp(2rem, 11svh, 6.5rem) var(--gutter) auto; font-size: clamp(2.375rem, min(1.2rem + 4.4vw, 11svh), 6rem); text-align: center; pointer-events: none; }
+.meet bdi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.fill { background: var(--color-paper-2); }
+.fill .lede { margin-top: var(--space-md); }
+/* clip, not hidden, or the progress line inside could not stick to the top of the screen */
+.fill .form { max-width: 56rem; margin: var(--space-2xl) auto 0; scroll-margin-top: var(--space-lg); grid-template-columns: repeat(2, minmax(0, 1fr)); padding: clamp(1.25rem, 4.5vw, 3.5rem); overflow: clip; border-radius: var(--radius-tile); background: var(--color-paper); }
+.place, .send { grid-column: 1 / -1; }
+.place { margin-bottom: var(--space-sm); }
+.place__text { font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.018em; }
+.groove { --bead: 1.25rem; position: relative; height: var(--bead); margin-top: var(--space-md); }
+.groove::before, .groove i { content: ""; position: absolute; inset: calc(50% - 3px) 0 auto; height: 6px; border-radius: 3px; background: var(--color-paper-2); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12); }
+.groove i { background: var(--color-ink); box-shadow: none; clip-path: inset(0 calc(100% - var(--at, 0) * 100% / 6) 0 0 round 3px); }
+.groove b { position: absolute; inset: 0 var(--bead) 0 0; transform: translateX(calc(var(--at, 0) * 100% / 6)); }
+.groove b::before { content: ""; position: absolute; width: var(--bead); height: var(--bead); border-radius: 50%; background: radial-gradient(circle at 34% 28%, var(--color-paper) 0 4%, var(--color-gold) 34%, color-mix(in srgb, var(--color-gold) 45%, black) 100%); }
+
+.field-box { position: relative; }
+.field-box--area { grid-column: 1 / -1; }
+.trap { position: absolute; left: -99rem; }
+.fill .form textarea { display: block; width: 100%; min-height: 9.5rem; padding: 1.75rem 1.125rem 0.75rem; border: 1px solid var(--color-ink-2); border-radius: var(--radius); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.45 var(--font-body); resize: vertical; }
+.fill .form textarea:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 1px; }
+
+.fill .field-box label { position: absolute; top: 0; left: 0; margin: 0; padding: 0 1.125rem; color: var(--color-ink-2); font-weight: 400; line-height: 3.875rem; pointer-events: none; transform-origin: 1.125rem 0; transform: translateY(-0.55rem) scale(0.76); }
+.fill .field-box :is(input, textarea):placeholder-shown:not(:focus) + label { transform: none; }
+.fill .field-box :is(input, select) { height: 3.875rem; padding: 1.35rem 1.125rem 0.3rem; border-radius: var(--radius); }
+.fill .field-box select { appearance: none; padding-right: 3rem; }
+.field-box:has(select)::after { content: ""; position: absolute; top: 1.55rem; right: 1.4rem; width: 0.55rem; height: 0.55rem; border: solid var(--color-ink-2); border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+.fill .field-box :is(input, select):focus-visible { outline: 2px solid var(--color-ink); outline-offset: 1px; }
+.fill .form [aria-invalid="true"] { border-color: var(--color-error); box-shadow: inset 0 0 0 1px var(--color-error); }
+.fill .form [aria-invalid="true"] + label { color: var(--color-error); }
+.fill .err { display: flex; gap: 0.45em; margin: var(--space-xs) 0 0 1.125rem; font-weight: 500; }
+.fill .err::before { content: "!"; flex: none; display: grid; place-items: center; width: 1.1rem; height: 1.1rem; margin-top: 0.12rem; border-radius: 50%; background: var(--color-error); color: var(--color-paper); font-size: 0.75rem; font-weight: 700; line-height: 1; }
+.fill .err:empty { display: none; }
+.send { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-sm); }
+.send .status { flex: 1 1 16rem; }
+
+.next { counter-reset: n; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-2xl); }
+.next li { counter-increment: n; display: flex; flex-direction: column; min-height: 19rem; padding: var(--space-xl) var(--space-lg) var(--space-lg); }
+.next li::before { content: counter(n); margin-bottom: auto; padding-bottom: var(--space-xl); font-size: var(--text-3xl); font-weight: 600; line-height: 0.9; letter-spacing: -0.04em; color: var(--color-red); }
+.next h3 + p { margin-top: var(--space-xs); }
+
+.find__handle { max-width: none; margin-block: var(--space-lg) var(--space-xl); font-weight: 600; font-size: clamp(1.75rem, 9.6vw, 8.5rem); line-height: 1.15; letter-spacing: -0.045em; }
+.find__handle a { display: inline-block; padding-block: 0.1em; text-decoration: none; }
+.find__handle a:hover { text-decoration: underline; text-decoration-thickness: 0.04em; }
+.find dl { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-lg) var(--space-2xl); }
+.find dd { font-size: var(--text-lg); font-weight: 500; }
+.find dd a { display: inline-block; padding-block: 0.6rem; }
+
+@media (max-width: 45rem) {
+  html { scroll-padding-top: 9rem; }
+  .ask { gap: var(--space-md); }
+  .ask__row { height: 3.75rem; }
+  .fill .form { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+  .place { margin-inline: -1rem; padding: var(--space-md) 1rem var(--space-sm); background: var(--color-paper); }
+  .next { grid-template-columns: minmax(0, 1fr); }
+  .next li { min-height: 0; }
+}
+/* One column of fields is taller than a phone, so the progress line stays in view. */
+@media (max-width: 45rem) and (min-height: 30rem) { .place { position: sticky; top: var(--head); z-index: 2; } }
+/* Short screens and open keyboards: the name needs the room more than the rest does. */
+@media (max-height: 34rem) {
+  .ask { gap: var(--space-sm); padding-top: var(--space-sm); }
+  .ask h1 { font-size: 1.5rem; }
+  .ask__row { height: 3.75rem; }
+  .ask-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fill .field-box label { transition: transform 200ms var(--ease-out), color 200ms var(--ease-out); }
+  .groove b { transition: transform 700ms var(--ease-out); }
+  .groove i { transition: clip-path 700ms var(--ease-out); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene .pin { display: grid; --stage: max(28rem, calc(100svh - var(--head))); grid-template-rows: var(--stage) auto; height: auto; overflow: visible; }
+  .scene .pin > :is(picture, .ask, noscript) { grid-area: 1 / 1; align-self: start; }
+  .scene .pin > .meet { grid-row: 2; }
+  .meet { position: static; padding: var(--space-2xl) var(--gutter) var(--space-3xl); }
+  .meet bdi { position: static; width: auto; height: auto; clip-path: none; overflow-wrap: anywhere; }
+}
+html:not(.js) :is(.scene canvas, .name, .ask, .meet, .place) { display: none; }
+html:not(.js) .scene { height: auto; }
+html:not(.js) .scene .pin { position: relative; top: 0; }
+html:not(.js) .fill .form { padding-top: 1.25rem; }
+.plain { position: relative; padding: clamp(2rem, 11svh, 6.5rem) var(--gutter) 0; text-align: center; }

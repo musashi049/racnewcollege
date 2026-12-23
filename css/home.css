@@ -1,0 +1,126 @@
+/* Hallmark · v2.0.0 · theme: custom, Apple design language · signature: a rendered studio film that plays as you scroll · posture: black stage, white pages */
+/* critique: one scene carries the page; every later section is one line, one picture */
+.field { --len: 860svh; }
+.field canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* The opening frame as a picture: first paint, no JavaScript, reduced motion. */
+.field picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.field.is-live picture { display: none; }
+.field:not(.is-live) canvas { visibility: hidden; }
+.beat { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: var(--space-md); max-width: 80rem; margin-inline: auto; padding: 0 var(--gutter) clamp(1.75rem, 6svh, 4rem); text-align: center; }
+.beat h1, .beat h2 { font-size: clamp(2.375rem, min(1.2rem + 3.6vw, 8.5svh), 5rem); }
+.beat h2 b { display: block; font-weight: 600; font-size: clamp(5.5rem, min(17vw, 32svh), 16rem); line-height: 0.9; letter-spacing: -0.055em; margin-left: -0.04em; }
+.beat .lede { max-width: 38ch; }
+/* A centred caption sits over the picture: a soft dark pool keeps it readable. */
+.beat:not(.beat--first, .beat--left, .beat--right) { background: radial-gradient(60% 70% at 50% 68%, rgb(0 0 0 / 0.82), transparent); }
+.beat:not(.beat--first, .beat--left, .beat--right) .lede { color: var(--color-paper); text-shadow: 0 0 0.6em var(--color-black), 0 0 0.25em var(--color-black); }
+.beat .actions { justify-content: center; margin-top: var(--space-xs); }
+.beat--first { padding-bottom: calc(1.75rem + clamp(1.75rem, 6svh, 4rem)); }
+.field:not(.is-live) .beat:not(.beat--first) { visibility: hidden; }
+@media (min-width: 60rem), (orientation: landscape) and (max-height: 32rem) {
+  .beat--left, .beat--right { inset: 0; align-content: center; justify-items: start; padding-block: 0; text-align: left; }
+  .beat--right { justify-items: end; }
+  .beat--right > * { width: 100%; max-width: 25rem !important; }
+  .beat--left h2, .beat--right h2 { max-width: 12ch; font-size: clamp(2.25rem, 3.6vw, 3.75rem); }
+  .beat--left .lede, .beat--right .lede { max-width: 30ch; text-wrap: pretty; }
+}
+
+.gilt { background: linear-gradient(180deg, var(--color-imperial-light), var(--color-imperial) 55%, var(--color-imperial-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.1em; }
+
+/* The chosen projects */
+.works { scroll-margin-top: -1.5rem; background: var(--color-paper-2); }
+.works .tile { background: var(--color-paper); }
+.works__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md) var(--space-xl); margin-bottom: var(--space-2xl); }
+.works ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
+.work a { display: flex; gap: var(--space-lg); height: 100%; min-height: 25rem; padding: var(--space-xl) 0 0 var(--space-xl); text-decoration: none; }
+.work__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding-bottom: var(--space-xl); }
+.work__n { margin-top: auto; padding-top: var(--space-xl); font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.05em; color: var(--color-red); }
+.work__n--words { font-size: clamp(2.25rem, 4vw, 3.75rem); letter-spacing: -0.035em; }
+.work .lede { margin-top: var(--space-sm); text-wrap: pretty; }
+.work__art { flex: 0 0 46%; display: flex; align-items: flex-end; }
+.work .poster { width: 100%; height: 100%; aspect-ratio: auto !important; border-radius: var(--radius) 0 0 0; }
+.work .poster img { object-position: top; transition: transform 700ms var(--ease-out); }
+.work a:hover img { transform: scale(1.035); }
+.work--plain a { padding-right: var(--space-xl); }
+.work--plain .work__n { font-size: clamp(6rem, 13vw, 12rem); }
+
+/* The names */
+.people { --len: 620svh; }
+.person { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: var(--space-lg); padding-inline: var(--gutter); text-align: center; }
+.person h3:not(.sr) { max-width: none; font-size: min(13vw, 11rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+.person .lede { font-size: var(--text-xl); }
+.ink { width: min(100%, 78rem); overflow: visible; }
+.ink--tall { display: none; }
+.ink text { font: 700 150px/1 var(--font-body); letter-spacing: -0.04em; text-anchor: middle; }
+.ink__line { fill: none; stroke: var(--color-imperial); stroke-width: 1.6; stroke-dasharray: 620; stroke-dashoffset: 0; opacity: 0.25; }
+.ink [id$="gold"] stop { stop-color: var(--color-imperial-light); }
+.ink [id$="gold"] stop:nth-child(2) { stop-color: var(--color-gold); }
+.ink [id$="gold"] stop:nth-child(3) { stop-color: var(--color-imperial-deep); }
+.ink [id$="gold"] stop:nth-child(4) { stop-color: var(--color-imperial-light); }
+.ink [id$="glint"] stop { stop-color: var(--color-paper); stop-opacity: 0; }
+.ink [id$="glint"] stop:nth-child(2) { stop-opacity: 0.95; }
+.word { display: inline-block; white-space: nowrap; }
+.flip i { display: inline-block; font-style: normal; transform-origin: 50% 100%; }
+.halves { position: relative; }
+.half { display: block; }
+.half--a { clip-path: inset(-20% -5% 50%); color: var(--color-paper); }
+.half--b { position: absolute; inset: 0; clip-path: inset(50% -5% -20%); }
+.board { padding-top: 0; }
+.board ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-2xl); text-align: left; }
+.board li { grid-column: span 3; display: flex; flex-direction: column; justify-content: space-between; min-height: 13rem; padding: var(--space-xl); }
+.board li:nth-child(n+3):nth-child(-n+5) { grid-column: span 2; } /* the three directors, between two vice presidents and two deputies */
+.board p { margin: 0; }
+.board__name { font-size: var(--text-2xl); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; }
+@media (min-width: 45.01rem) and (max-width: 63.9rem) { .board ul { gap: var(--space-md); } .board li { padding: var(--space-lg); } .board__name { font-size: var(--text-xl); } }
+
+/* Captions that lie on the mirror under a shot get a dark base to read against. */
+.beat--first, .beat--under { background: linear-gradient(transparent 68%, rgb(0 0 0 / 0.72) 84%, var(--color-black)); }
+/* A phone held sideways: captions beside the picture, or one line under it. Same limit as `short` in home.js. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .beat h2 b { font-size: 5.5rem; }
+  .beat--left h2, .beat--right h2 { font-size: 1.75rem; }
+  .beat--left .lede, .beat--right .lede { max-width: 22ch; font-size: var(--text-md); }
+  .beat--right > * { max-width: 15rem !important; }
+  .beat--first { padding-bottom: 3.25rem; }
+  .beat--under { padding-bottom: 1rem; }
+  .beat--first .lede, .beat--under .lede { display: none; }
+  .beat--under h2 { font-size: 1.75rem; }
+}
+@media (min-width: 60rem) { .beat--under h2 { font-size: 2.75rem; } .beat--under .lede { max-width: none; } }
+
+@media (max-width: 45rem) {
+  .works ul { grid-template-columns: minmax(0, 1fr); }
+  .work a { min-height: 21rem; padding: var(--space-lg) 0 0 var(--space-lg); }
+  .work__art { flex-basis: 42%; }
+  .work--plain a { padding-right: var(--space-lg); min-height: 0; }
+  .ink--wide { display: none; }
+  .ink--tall { display: block; }
+  .person h3:not(.sr) { font-size: 17.5vw; }
+  .people { --len: 520svh; }
+  .board li:nth-child(n):nth-child(n) { grid-column: 1 / -1; min-height: 9rem; padding: var(--space-lg); }
+  .field { --len: 640svh; }
+  .beat { gap: var(--space-sm); }
+  .beat--first { padding-bottom: 5.5rem; background: linear-gradient(transparent 52%, rgb(0 0 0 / 0.8) 68%, var(--color-black) 82%); }
+  .beat--first .lede { font-size: var(--text-md); color: var(--color-paper); }
+  .beat h2 b { font-size: 6.5rem; }
+}
+/* The entrance starts from black, so the finished logo must not flash first. */
+@media (prefers-reduced-motion: no-preference) { html.js:not(.no-film) .field picture { visibility: hidden; } html.js:not(.no-film) .field:not(.is-live) .beat--first { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .field, .people { height: auto; }
+  .field .pin, .people .pin { height: auto; overflow: visible; }
+  .field canvas { display: none; }
+  .field picture img { position: static; height: 60svh; object-fit: contain; }
+  .field:not(.is-live) .beat:not(.beat--first) { visibility: visible; }
+  .beat { position: relative; inset: auto; padding-block: var(--space-xl); }
+  .person { position: relative; padding-block: var(--space-2xl); }
+  .work .poster img { transition: none; }
+}
+@media (scripting: none) {
+  .field, .people { height: auto; }
+  .field .pin, .people .pin { position: relative; top: 0; height: auto; overflow: visible; }
+  .field canvas { display: none; }
+  .field picture img { position: static; height: 60svh; object-fit: contain; }
+  .beat { position: relative; inset: auto; padding-block: var(--space-xl); }
+  .field:not(.is-live) .beat:not(.beat--first) { visibility: visible; }
+  .person { position: relative; padding-block: var(--space-2xl); }
+}
