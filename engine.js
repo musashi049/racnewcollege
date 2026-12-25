@@ -19,15 +19,15 @@ addEventListener('scroll', () => { if (!queued) before = performance.now() - 16;
 addEventListener('resize', () => jobs.forEach((job) => job(1, true)));
 
 /** Calls cb(0..1) as a .track scrolls past its .pin, or as a plain element crosses the screen. The value glides after the scroll instead of jumping with it. Reduced motion: cb(1) only.
-    Returns a function that measures again and draws at once. */
-export function scrub(track, cb) {
+    early: how far below its pinned place a .track already starts, as a share of the screen. Returns a function that measures again and draws at once. */
+export function scrub(track, cb, early = 0) {
   const pin = track.querySelector('.pin');
   let at = -1, drawn = -1;
   const job = (k, again) => {
     let p = 1;
     if (!still) {
       const r = track.getBoundingClientRect();
-      if (pin) { const top = parseFloat(getComputedStyle(pin).top) || 0; p = clamp((top - r.top) / Math.max(1, r.height - pin.offsetHeight)); }
+      if (pin) { const top = parseFloat(getComputedStyle(pin).top) || 0; const lead = early * innerHeight; p = clamp((top + lead - r.top) / Math.max(1, r.height - pin.offsetHeight + lead)); }
       else p = clamp((innerHeight - r.top) / (innerHeight + r.height));
     }
     at = at < 0 || Math.abs(p - at) < 0.0003 ? p : at + (p - at) * k;

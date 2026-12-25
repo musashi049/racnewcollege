@@ -1,5 +1,6 @@
 import { clamp, ease, scrub, span, still } from '../engine.js';
 import { Film } from './film.js';
+import './cards.js';
 
 const root = document.documentElement, field = document.querySelector('.field'), canvas = field.querySelector('canvas');
 const beatsOf = (el) => [...el.querySelectorAll('[data-beat]')].map((b) => { const [from, to] = b.dataset.beat.split(' ').map(Number); return { el: b, from, to }; });
@@ -8,9 +9,11 @@ const CUT = [['logo', 84, 0, 0.09, 0, true], ['fifty', 72, 0.09, 0.49, 0.15, tru
 // Fifty: slow while the 50 stands, quick as the 0 rolls off and the 1 rises, slow again on 51.
 const CUES = [[0, 0], [0.4, 0.2], [0.62, 0.78], [0.76, 0.95], [1, 1]];
 const cued = (t) => { let i = 0; while (i < CUES.length - 2 && t > CUES[i + 1][0]) i++; const [[a, A], [b, B]] = [CUES[i], CUES[i + 1]]; return A + (B - A) * span(t, a, b); };
-const LIFT = { logo: -0.07 }; // moved up and drawn smaller on screens wider than tall, for the caption under it
+const LIFT = { words: -0.05 }; // moved up on screens wider than tall, for the caption under it
 const LIFT_TALL = { logo: -0.17, fifty: 0 }; // on upright screens; the other shots use film.js's own lift
 const beats = beatsOf(field), REVEAL = 3800;
+/** On wide screens the logo, which fills 0.06 to 0.77 of its frame's height, stands midway between the header and the words, as large as fits. */
+const stand = () => { const el = beats[0].el, room = (el.offsetTop + parseFloat(getComputedStyle(el).paddingTop)) / canvas.clientHeight, zoom = Math.min(0.92, (room - 0.13) / 0.712); return { zoom, y: room / 2 + 0.083 * zoom - 0.5 }; };
 
 function start() {
   if (still) return; // the finished logo, as a picture, stays
@@ -24,7 +27,8 @@ function start() {
     let i = CUT.length - 1; while (i && p < CUT[i][2]) i--;
     const [name, , a, b, x] = CUT[i], t = span(p, a, b), flat = canvas.clientWidth > canvas.clientHeight, short = flat && innerHeight < 512, wide = innerWidth >= 960 || short;
     const over = name === 'fifty' ? ease(span(t, 0.04, 0.2)) : 1, tight = name === 'fifty' && wide ? 1 - over * Math.max(0, 1 - 1.15 * 9 / 16 * canvas.clientWidth / canvas.clientHeight) : 1;
-    film.draw(i, i === 0 ? played : name === 'fifty' ? cued(t) : t, { x: wide ? x * over : 0, y: (flat ? LIFT : LIFT_TALL)[name] && (flat ? LIFT : LIFT_TALL)[name] * (short ? 1.1 : 1), zoom: tight * (flat && LIFT[name] ? (short ? 0.6 : 0.82) : 1) * (i === 0 ? 1 + 0.12 * t : 1), dim: 1 - Math.min(i === 0 ? 1 : ease(span(t, 0, 0.08)), 1 - ease(span(t, i === 0 ? 0.55 : 0.92, 1)) * (i === CUT.length - 1 ? 0 : 1)) });
+    const logo = name !== 'logo' || film.upright ? null : flat ? stand() : { y: LIFT_TALL.logo, zoom: Math.min(1, 0.9 * canvas.clientWidth / (0.693 * canvas.clientHeight)) }; // on an upright tablet it keeps a margin at the sides
+    film.draw(i, i === 0 ? played : name === 'fifty' ? cued(t) : t, { cover: flat && name === 'fifty', x: wide ? x * over : 0, y: logo ? logo.y : (flat ? LIFT : LIFT_TALL)[name], zoom: tight * (logo ? logo.zoom : 1) * (i === 0 ? 1 + 0.12 * t : 1), dim: 1 - Math.min(i === 0 ? 1 : ease(span(t, 0, 0.08)), 1 - ease(span(t, i === 0 ? 0.55 : 0.92, 1)) * (i === CUT.length - 1 ? 0 : 1)) });
   };
   window.fieldAt = (v) => { p = v; played = 1; show(); }; // for screenshots in a background tab
   const loaded = film.load();
@@ -55,10 +59,21 @@ function pour(t) {
 function flip(t) { flips.forEach((el, i) => { const o = ease(span(t, i / flips.length * 0.6, i / flips.length * 0.6 + 0.4)); el.style.transform = `perspective(700px) translateY(${(1 - o) * 0.35}em) rotateX(${(1 - o) * -100}deg)`; el.style.opacity = span(o, 0.05, 0.5); }); }
 /** The secretary's name: cut along the middle, its halves slide in from both sides and lock. */
 function lock(t) { const o = 1 - ease(span(t, 0, 0.8)); halves.forEach((el, i) => { el.style.transform = `translateX(${(i ? 1 : -1) * o * 70}vw)`; }); }
-if (!still) scrub(people, (p) => {
+/** The same three names filmed in solid metal. They replace the lettering above once their frames are in, at a moment when no name is on screen. */
+const cast = new Film(people.querySelector('.cast'), ['name-sulaiman', 'name-nabhan', 'name-rehan'].map((name) => ({ name, frames: 48, tall: true })));
+let filmed = false, castReady = false;
+const act = (p) => {
+  const out = (from, to) => Math.min(from === 0 ? 1 : span(p, from, from + 0.02), to === 1 ? 1 : 1 - span(p, to - 0.04, to)), gone = persons.every(({ from, to }) => !out(from, to));
+  if (castReady && !filmed && (gone || p < 0.03)) { filmed = true; people.classList.add('has-film'); }
   persons.forEach(({ el, from, to }, i) => {
-    const o = Math.min(from === 0 ? 1 : span(p, from, from + 0.02), to === 1 ? 1 : 1 - span(p, to - 0.04, to));
-    el.style.opacity = o; el.style.visibility = o ? 'visible' : 'hidden'; el.style.transform = p > to - 0.04 && to < 1 ? `scale(${1 + 0.08 * span(p, to - 0.04, to)})` : '';
-    const t = span(p, from, from + (to - from) * 0.72); [pour, flip, lock][i](t); el.querySelector('.lede').style.opacity = span(t, 0.6, 0.95);
+    const o = out(from, to), t = span(p, from, from + (to - from) * 0.72), leaving = to < 1 ? span(p, to - 0.04, to) : 0;
+    el.style.opacity = o; el.style.visibility = o ? 'visible' : 'hidden'; el.querySelector('.lede').style.opacity = span(t, 0.6, 0.95);
+    if (filmed) { el.style.transform = ''; if (o) cast.draw(i, t, { strip: true, zoom: 1 + 0.08 * leaving, dim: 1 - o }); return; }
+    el.style.transform = leaving ? `scale(${1 + 0.08 * leaving})` : ''; [pour, flip, lock][i](t);
   });
-});
+  if (filmed && gone) cast.draw(persons.findIndex(({ to }) => p <= to), 0, { strip: true, dim: 1 }); // the next name is made ready in the dark
+};
+if (!still) {
+  const again = scrub(people, act, 0.55); // it begins while the section is still coming up
+  new IntersectionObserver(([e], self) => { if (e.isIntersecting) { self.disconnect(); cast.load().then((ok) => { castReady = ok; again(); }); } }, { rootMargin: '200% 0px' }).observe(people);
+}

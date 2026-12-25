@@ -3,6 +3,8 @@
 .scene canvas, .scene picture img, .name { position: absolute; inset: 0; display: block; width: 100%; height: var(--stage); pointer-events: none; }
 /* The opening frame as a picture: first paint, no JavaScript, reduced motion. */
 .scene picture img { object-fit: cover; }
+/* Wide screens show the whole height of the set, as film.js does. */
+@media (min-aspect-ratio: 1/1) { .scene picture img { inset: 0 auto auto 50%; width: auto; max-width: none; aspect-ratio: 16 / 9; translate: -50% var(--push, 0); } }
 .scene.is-live picture { display: none; }
 .scene:not(.is-live) canvas { visibility: hidden; }
 /* Upright screens show the whole width of the set, as film.js does. The top matches PLACE in join.js. */
@@ -13,7 +15,8 @@
 #lit stop + stop { stop-color: var(--color-mist); }
 #fade stop { stop-color: var(--color-paper); stop-opacity: 0.3; }
 #fade stop + stop { stop-opacity: 0; }
-.ask { position: relative; padding: clamp(1.25rem, 5svh, 3.5rem) var(--gutter) 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-lg); text-align: center; }
+/* Its black foot hides the strings of the spheres behind the words. */
+.ask { position: relative; padding: clamp(1.25rem, 5svh, 3.5rem) var(--gutter) 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: clamp(0.75rem, 2.4svh, 1.5rem); background: linear-gradient(var(--color-black) calc(100% - 1.5rem), transparent); text-align: center; }
 .ask h1 { font-size: clamp(1.875rem, min(1rem + 3.9vw, 8.5svh), 5rem); }
 .ask__row { display: flex; align-items: center; width: min(100%, 34rem); height: 4.25rem; border: 1px solid var(--color-ink-2); border-radius: var(--radius-pill); background: var(--color-night-2); transition: border-color 240ms var(--ease-out); }
 .ask input { flex: 1; min-width: 0; height: 100%; padding: 0 0.5rem 0 1.75rem; border: 0; border-radius: var(--radius-pill); background: transparent; color: inherit; caret-color: var(--color-gold); font: 500 var(--text-xl)/1.4 var(--font-body); letter-spacing: -0.02em; }
@@ -22,7 +25,7 @@
 .ask__row:has(input:focus-visible) { border-color: var(--color-paper); outline: 2px solid var(--color-paper); }
 .ask input:focus-visible { outline: 0; }
 .ask .btn { height: calc(100% - 1rem); margin-inline-end: 0.5rem; padding-inline: 1.6rem; }
-.ask-note { font-size: var(--text-sm); width: fit-content; margin-inline: auto; padding: 0.4rem 1rem; background: var(--color-black); border-radius: var(--radius); }
+.ask-note { font-size: var(--text-sm); }
 
 /* The greeting takes the question's place, above the name that is already standing there. */
 .meet { position: absolute; inset: clamp(2rem, 11svh, 6.5rem) var(--gutter) auto; font-size: clamp(2.375rem, min(1.2rem + 4.4vw, 11svh), 6rem); text-align: center; pointer-events: none; }
@@ -89,8 +92,8 @@
   .ask { gap: var(--space-sm); padding-top: var(--space-sm); }
   .ask h1 { font-size: 1.5rem; }
   .ask__row { height: 3.75rem; }
-  .ask-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+@media (max-height: 34rem), (min-aspect-ratio: 1/1) and (max-height: 46rem) { .ask-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (prefers-reduced-motion: no-preference) {
   .fill .field-box label { transition: transform 200ms var(--ease-out), color 200ms var(--ease-out); }
   .groove b { transition: transform 700ms var(--ease-out); }

@@ -1,4 +1,5 @@
 import { still } from '../engine.js';
+import './cards.js';
 
 const row = document.querySelector('.cards'), cards = [...row.children], areas = document.querySelector('.areas'), title = document.getElementById('shelf');
 const arrows = [...document.querySelectorAll('.arrows button')], glide = still ? 'instant' : 'smooth';
@@ -22,10 +23,5 @@ areas.addEventListener('click', (e) => {
   row.scrollTo({ left: 0, behavior: 'instant' }); ends();
   if (!still) row.animate([{ opacity: 0, transform: 'translateX(4rem)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(0.28, 0.11, 0.32, 1)' });
 });
-
-// The poster you clicked morphs into the project page.
-row.addEventListener('click', (e) => {
-  const link = e.target.closest('a'), art = link?.querySelector('.poster'); if (!art) return;
-  row.querySelectorAll('.poster').forEach((el) => { el.style.viewTransitionName = 'none'; });
-  art.style.viewTransitionName = `poster-${link.getAttribute('href').slice(8, -5)}`;
-});
+// projects.html#community opens on that area.
+areas.querySelector(`[name="${CSS.escape(location.hash.slice(1))}"]`)?.click();

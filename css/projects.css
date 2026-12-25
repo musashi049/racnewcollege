@@ -7,6 +7,7 @@ html:not(.js) .areas, html:not(.js) .arrows { display: none; }
 .areas button { position: relative; display: grid; justify-items: center; padding: var(--space-sm) var(--space-sm) var(--space-md); border: 0; border-radius: var(--radius); background: transparent; color: var(--color-mist); font: 500 var(--text-sm)/1.3 var(--font-body); letter-spacing: -0.01em; cursor: pointer; transition: color 240ms var(--ease-out); }
 .areas button:focus-visible { outline-offset: -3px; }
 .areas img { width: 6.65rem; height: 5rem; margin-bottom: var(--space-xs); opacity: 0.75; transition: opacity 240ms var(--ease-out), transform 500ms var(--ease-out); }
+.areas li:first-child img { mask-image: linear-gradient(black 66%, transparent 97%); } /* the logo's reflection fades out */
 .areas button:hover, .areas [aria-pressed="true"] { color: var(--color-paper); }
 .areas button:hover img, .areas [aria-pressed="true"] img { opacity: 1; }
 .areas [aria-pressed="true"] img { transform: scale(1.12); }
@@ -22,33 +23,28 @@ html:not(.js) .areas, html:not(.js) .arrows { display: none; }
 .arrows button:disabled { opacity: 0.4; cursor: default; }
 .cards { position: relative; display: flex; gap: 1.25rem; margin-top: var(--space-md); padding: var(--space-xs) var(--side) var(--space-md); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; }
 .areas::-webkit-scrollbar, .cards::-webkit-scrollbar { display: none; }
-.card { flex: none; width: min(23rem, 80vw); height: 34rem; scroll-snap-align: start; border-radius: var(--radius-tile); background: var(--color-paper); overflow: hidden; }
+/* A film falls off to black at its edges, so its card is black too. */
+.card { flex: none; width: min(23rem, 80vw); height: 34rem; scroll-snap-align: start; border-radius: var(--radius-tile); background: var(--color-black); color: var(--color-paper); overflow: hidden; }
 .card[hidden] { display: none; }
 .card a { display: flex; flex-direction: column; justify-content: space-between; height: 100%; text-decoration: none; }
 .card a:focus-visible { outline-offset: -5px; border-radius: inherit; }
-.card__text { padding: 1.75rem 1.75rem var(--space-md); }
+.card__text { padding: 1.75rem 1.75rem 0; }
 .card h3 { margin-top: var(--space-xs); font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.024em; }
-.card h3 + p { margin-top: var(--space-sm); line-height: 1.4; color: var(--color-ink-2); }
-.card__date { color: var(--color-ink-2); font-size: var(--text-sm); }
-.card__shot, .card__poster { transition: transform 700ms var(--ease-out); }
-.card a:hover .card__shot, .card a:hover .card__poster { transform: scale(1.04); }
-/* A rendered shot falls off to black at its edges, so the card is black too. */
-.card--shot { background: var(--color-black); color: var(--color-paper); }
-.card--shot h3 + p, .card--shot .card__date { color: var(--color-mist); }
-.card--shot a:focus-visible, .card--type a:focus-visible { outline-color: var(--color-paper); }
-.card__shot { width: calc(100% - 2px); height: 20rem; margin-inline: 1px; object-fit: cover; } /* 1px in: flush, its edge shows beside the card's */
-.card__poster { display: grid; place-items: end center; height: 21rem; padding: 0 1.75rem; }
-.card__poster .poster { width: auto; max-width: 100%; max-height: 21rem; border-radius: var(--radius) var(--radius) 0 0; }
-/* No picture: the title carries the card. */
-.card--type { background: var(--color-red); color: var(--color-paper); }
-.card--type .card__text { display: flex; flex-direction: column; height: 100%; padding-bottom: 1.75rem; }
-.card--type h3 { margin-top: auto; font-size: 2.75rem; line-height: 1; letter-spacing: -0.035em; overflow-wrap: break-word; }
-.card--type h3 + p, .card--type .card__date { color: var(--color-paper); }
+.card h3 + p { margin-top: var(--space-sm); line-height: 1.4; color: var(--color-mist); }
+.card__date { color: var(--color-mist); font-size: var(--text-sm); }
+.card .shot { flex: none; height: 21rem; }
 @media (max-width: 40rem) {
   .card { height: 31rem; }
-  .card__shot { height: 17rem; } .card__poster { height: 18rem; } .card__poster .poster { max-height: 18rem; }
+  .card .shot { height: 18rem; }
   .areas { justify-content: flex-start; }
   .areas img { width: 5rem; height: 3.75rem; }
   .areas button { padding-inline: var(--space-xs); }
 }
-@media (prefers-reduced-motion: reduce) { .card__shot, .card__poster, .areas img { transition: none; } }
+/* A phone held sideways: a card must fit under the header, so the picture stands beside the words. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .card { width: min(34rem, 78vw); height: max(15rem, 100svh - var(--head) - 2rem); scroll-margin-block: calc(var(--head) + 0.5rem); }
+  .card a { flex-direction: row; }
+  .card__text { flex: 1 1 45%; padding: 1.5rem 0 1.5rem 1.5rem; }
+  .card .shot { flex: 1 1 55%; height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .areas img { transition: none; } }

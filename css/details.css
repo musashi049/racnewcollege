@@ -1,18 +1,23 @@
-/* Project pages: a white opening, one scene on black, then the story in large type. */
-.lead { padding-block: clamp(2.5rem, 8svh, 5rem) var(--space-3xl); }
-.lead .wrap > * { min-width: 0; }
-.lead h1 { font-size: min(var(--text-4xl), (100vw - 2 * var(--gutter)) / var(--ems)); line-height: 0.98; letter-spacing: -0.045em; }
-.lead .lede { max-width: 34ch; margin-top: var(--space-lg); }
-.lead__when { margin-top: var(--space-md); }
-.lead__poster { width: min(100%, var(--full), max(24rem, 118svh * var(--ar)), 66rem); margin: clamp(2rem, 6svh, 3.5rem) auto 0; }
-.lead__poster .poster { border-radius: var(--radius-tile); }
-.lead--type { display: grid; align-content: center; min-height: min(78svh, 50rem); }
-
-.scene canvas, .scene__still { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* Project pages: the title beside the project's film, then the story in large type. */
+.scene__film, .scene canvas, .scene__still { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.scene__film { view-transition-name: film; }
 .scene.is-live .scene__still { display: none; }
 .scene:not(.is-live) canvas { visibility: hidden; }
 /* The still stands where film.js puts the frames on an upright screen. */
 @media (max-aspect-ratio: 1/1) { .scene__still { top: 8%; height: 56%; mask-image: linear-gradient(transparent, black 16%, black 84%, transparent); } }
+
+.open { position: absolute; inset: auto 0 0; display: grid; justify-items: center; gap: var(--space-sm); padding: 5rem var(--gutter) clamp(1.75rem, 5svh, 3.5rem); background: linear-gradient(transparent, rgb(0 0 0 / 0.8) 5rem); text-align: center; }
+.open h1 { font-size: min(var(--text-4xl), (100vw - 2 * var(--gutter)) / var(--ems), 9.5svh); line-height: 0.98; letter-spacing: -0.045em; }
+.open .lede { max-width: 28ch; color: var(--color-paper); }
+.open__when { color: var(--color-mist); text-wrap: balance; }
+.scene--bare { display: grid; min-height: min(78svh, 50rem); }
+.scene--bare .open { position: static; align-self: center; background: none; }
+@media (min-width: 60rem), (orientation: landscape) and (max-height: 32rem) {
+  .scene:not(.scene--bare) .open { inset: 0; align-content: center; justify-items: start; gap: var(--space-md); max-width: 80rem; margin-inline: auto; padding: 0 52% 0 var(--gutter); background: none; text-align: left; }
+  .scene:not(.scene--bare) .open h1 { font-size: min(6.5rem, (min(100vw, 80rem) * 0.48 - var(--gutter)) / var(--ems), 15svh); }
+  .js .scene:not(.is-live) .scene__still { transform: translateX(20vw); }
+}
+
 .say { position: absolute; inset: auto 0 0; max-width: 18ch; margin-inline: auto; padding: 0 var(--gutter) clamp(2.5rem, 9svh, 5.5rem); box-sizing: content-box; font-size: var(--text-3xl); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; text-align: center; text-wrap: balance; }
 .say--mid { inset: 0; display: grid; align-content: center; padding-block: 0; }
 .say:has(.say__n) { max-width: 62rem; justify-items: center; font-size: min(var(--text-3xl), 10svh); }
@@ -21,20 +26,23 @@
 .scene__photo .crop { border-radius: var(--radius-tile); }
 .scene__photo ~ .say--low { max-width: 30ch; padding-bottom: clamp(1.75rem, 5svh, 3rem); font-size: var(--text-xl); letter-spacing: -0.025em; }
 @media (min-width: 60rem) {
-  .say--side { inset: 0; display: grid; align-content: center; justify-items: start; box-sizing: border-box; max-width: 80rem; padding: 0 60% 0 var(--gutter); font-size: clamp(2.25rem, 4vw, 4rem); text-align: left; isolation: isolate; }
+  .say--side { inset: 0; display: grid; align-content: center; justify-items: start; box-sizing: border-box; max-width: 80rem; padding: 0 var(--gutter) 0 57%; font-size: clamp(2.25rem, 3.7vw, 3.5rem); text-align: left; isolation: isolate; }
   /* Black behind the words, which also hides the edge of the shifted picture. */
-  .say--side::before { content: ""; position: absolute; z-index: -1; inset-block: 0; left: calc(50% - 50vw); width: 52vw; background: linear-gradient(90deg, black 42%, transparent); }
+  .say--side::before { content: ""; position: absolute; z-index: -1; inset-block: 0; right: calc(50% - 50vw); width: 50vw; background: linear-gradient(270deg, black 42%, transparent); }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .say:not([data-beat^="0 "]), .scene__still { opacity: 0; }
+  .say { opacity: 0; }
+  @media (min-aspect-ratio: 1/1) { .scene__still { inset: 0 auto auto 50%; width: auto; max-width: none; aspect-ratio: 16 / 9; translate: -50%; } }
   .scene__photo { clip-path: inset(0 100% 0 0); }
 }
-/* Reduced motion and no JavaScript: the still, the captions and the photo one under another. */
+/* Reduced motion and no JavaScript: the still, the title, the captions and the photo one under another. */
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .scene, .scene .pin { height: auto; }
-  .scene .pin { position: relative; top: 0; display: grid; gap: var(--space-3xl); padding-block: var(--space-3xl); }
+  .scene .pin { position: relative; top: 0; display: grid; gap: var(--space-2xl); padding-bottom: var(--space-3xl); }
   .scene canvas { display: none; }
-  .scene__still { position: static; height: auto; aspect-ratio: 16 / 9; max-height: 80svh; mask-image: none; }
+  .scene__film { position: static; height: auto; }
+  .scene__still, .js .scene:not(.is-live) .scene__still { position: static; height: auto; aspect-ratio: 16 / 9; max-height: 60svh; object-fit: contain; mask-image: linear-gradient(black 80%, transparent); transform: none; }
+  .scene:not(.scene--bare) .open { position: static; justify-items: center; max-width: none; padding: 0 var(--gutter); background: none; text-align: center; }
   .say--side::before { content: none; }
   .scene .say { position: static; display: block; max-width: 62rem; padding: 0 var(--gutter); text-align: center; }
   .scene__photo { position: static; margin-inline: auto; translate: none; width: min(44rem, 100% - 2 * var(--gutter)); }
@@ -46,6 +54,14 @@
 .story__text p { max-width: none; text-wrap: pretty; }
 .story__text p + p { margin-top: var(--space-lg); }
 .story__lead { font-size: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem); font-weight: 600; line-height: 1.22; letter-spacing: -0.024em; }
+/* A wide poster lies under the text, an upright one stands beside it. */
+.story__poster { width: min(100%, var(--full), max(20rem, 100svh * var(--ar)), 66rem); margin: var(--space-2xl) auto 0; }
+.story__poster .poster { border-radius: var(--radius-tile); }
+@media (min-width: 60rem) {
+  .story--beside .story__top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(3rem, 6vw, 6rem); align-items: center; }
+  .story--beside h2, .story--beside .story__text { margin-inline: 0; text-align: left; }
+  .story--beside .story__poster { margin-top: 0; }
+}
 .story__photo { max-width: 44rem; margin: var(--space-3xl) auto 0; }
 .story__photo--noir { max-width: 72rem; }
 .story__photo .crop { border-radius: var(--radius-tile); }
@@ -60,13 +76,11 @@
 
 .next { padding-bottom: var(--space-3xl); }
 .next--after { padding-top: var(--space-3xl); }
-.next a { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-2xl); padding: clamp(3rem, 7vw, 6rem) var(--space-lg) 0; text-align: center; text-decoration: none; }
+.next a { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: clamp(3rem, 6vw, 5rem) var(--space-lg) 0; text-align: center; text-decoration: none; }
 .next a:focus-visible { outline-offset: -8px; }
 .next__text { display: grid; justify-items: center; gap: var(--space-md); }
 .next__title { font-size: min(var(--text-4xl), (100vw - 2 * var(--gutter) - 2 * var(--space-lg)) / var(--ems)); font-weight: 600; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
-.next__poster { width: min(82%, 34rem); max-height: 30rem; border-radius: var(--radius-tile) var(--radius-tile) 0 0; transform-origin: bottom; transition: transform 700ms var(--ease-out); }
-.next__poster img { object-position: top; }
-.next a:hover .next__poster { transform: scale(1.03); }
+.next .shot { width: min(100%, 62rem); height: clamp(18rem, 44vw, 32rem); }
 .next__text:only-child { padding-bottom: clamp(3rem, 7vw, 6rem); }
 
 @media (max-width: 45rem) {
@@ -74,4 +88,3 @@
   .numbers .tile, .numbers .numbers__big { grid-column: auto; padding-inline: var(--space-lg); }
   .numbers .tile:not(.numbers__big) { padding-block: var(--space-lg); }
 }
-@media (prefers-reduced-motion: reduce) { .next__poster { transition: none; } }

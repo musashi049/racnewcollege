@@ -10,11 +10,9 @@
 .beat h1, .beat h2 { font-size: clamp(2.375rem, min(1.2rem + 3.6vw, 8.5svh), 5rem); }
 .beat h2 b { display: block; font-weight: 600; font-size: clamp(5.5rem, min(17vw, 32svh), 16rem); line-height: 0.9; letter-spacing: -0.055em; margin-left: -0.04em; }
 .beat .lede { max-width: 38ch; }
-/* A centred caption sits over the picture: a soft dark pool keeps it readable. */
-.beat:not(.beat--first, .beat--left, .beat--right) { background: radial-gradient(60% 70% at 50% 68%, rgb(0 0 0 / 0.82), transparent); }
-.beat:not(.beat--first, .beat--left, .beat--right) .lede { color: var(--color-paper); text-shadow: 0 0 0.6em var(--color-black), 0 0 0.25em var(--color-black); }
+.beat--first .lede { max-width: none; }
+.beat--under .lede { color: var(--color-paper); }
 .beat .actions { justify-content: center; margin-top: var(--space-xs); }
-.beat--first { padding-bottom: calc(1.75rem + clamp(1.75rem, 6svh, 4rem)); }
 .field:not(.is-live) .beat:not(.beat--first) { visibility: hidden; }
 @media (min-width: 60rem), (orientation: landscape) and (max-height: 32rem) {
   .beat--left, .beat--right { inset: 0; align-content: center; justify-items: start; padding-block: 0; text-align: left; }
@@ -26,22 +24,36 @@
 
 .gilt { background: linear-gradient(180deg, var(--color-imperial-light), var(--color-imperial) 55%, var(--color-imperial-deep)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: 0.1em; }
 
+/* The club in one look: who it is, how much it does, and its four areas. */
+.who h2 { max-width: 20ch; }
+.who h2 + .lede { max-width: 40ch; margin-top: var(--space-lg); }
+.figures, .service { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-top: clamp(4rem, 8vw, 7rem); }
+.figures__n { font-size: clamp(4.25rem, 13vw, 11rem); font-weight: 600; line-height: 1; letter-spacing: -0.055em; }
+.figures .lede { max-width: 15ch; margin-top: var(--space-xs); }
+.service { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.service a { display: block; border-radius: var(--radius-tile); text-decoration: none; }
+.service img { max-width: 18rem; height: auto; margin-inline: auto; transition: transform 500ms var(--ease-out); }
+.service a:hover img { transform: scale(1.06); }
+.service h3 { margin-top: var(--space-sm); }
+.service .lede { max-width: 22ch; margin-top: var(--space-xs); font-size: var(--text-md); }
+
 /* The chosen projects */
 .works { scroll-margin-top: -1.5rem; background: var(--color-paper-2); }
-.works .tile { background: var(--color-paper); }
 .works__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md) var(--space-xl); margin-bottom: var(--space-2xl); }
 .works ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); }
-.work a { display: flex; gap: var(--space-lg); height: 100%; min-height: 25rem; padding: var(--space-xl) 0 0 var(--space-xl); text-decoration: none; }
-.work__text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; padding-bottom: var(--space-xl); }
-.work__n { margin-top: auto; padding-top: var(--space-xl); font-size: clamp(3.5rem, 7vw, 6.5rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.05em; color: var(--color-red); }
-.work__n--words { font-size: clamp(2.25rem, 4vw, 3.75rem); letter-spacing: -0.035em; }
-.work .lede { margin-top: var(--space-sm); text-wrap: pretty; }
-.work__art { flex: 0 0 46%; display: flex; align-items: flex-end; }
-.work .poster { width: 100%; height: 100%; aspect-ratio: auto !important; border-radius: var(--radius) 0 0 0; }
-.work .poster img { object-position: top; transition: transform 700ms var(--ease-out); }
-.work a:hover img { transform: scale(1.035); }
-.work--plain a { padding-right: var(--space-xl); }
-.work--plain .work__n { font-size: clamp(6rem, 13vw, 12rem); }
+.work a { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding-top: var(--space-xl); text-align: center; text-decoration: none; }
+.work a:focus-visible { outline-offset: -5px; border-radius: inherit; }
+.work__text { padding-inline: var(--space-lg); }
+.work h3 { color: var(--color-mist); font-size: var(--text-lg); font-weight: 500; }
+.work__n { max-width: none; margin-top: var(--space-xs); font-size: clamp(3rem, 5.6vw, 5.25rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
+.work .lede { max-width: 30ch; margin: var(--space-sm) auto 0; text-wrap: balance; }
+.work .shot { height: clamp(17rem, 30vw, 24rem); }
+
+/* Who has worked with the club, large enough to be read like credits. */
+.clubs { background: var(--color-paper-2); }
+.clubs ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.05em 0.25em; max-width: 66rem; margin: var(--space-2xl) auto; font-size: clamp(1.625rem, 3.3vw, 3rem); font-weight: 600; line-height: 1.16; letter-spacing: -0.028em; }
+.clubs li:last-child { color: var(--color-ink-2); }
+.clubs .lede { max-width: 52ch; }
 
 /* The names */
 .people { --len: 620svh; }
@@ -58,6 +70,13 @@
 .ink [id$="gold"] stop:nth-child(4) { stop-color: var(--color-imperial-light); }
 .ink [id$="glint"] stop { stop-color: var(--color-paper); stop-opacity: 0; }
 .ink [id$="glint"] stop:nth-child(2) { stop-opacity: 0.95; }
+/* The names as films, over the full stage, with the role under them. */
+.cast { position: absolute; inset: 0; width: 100%; height: 100%; }
+.people:not(.has-film) .cast { visibility: hidden; }
+.people.has-film :is(.ink, h3 > [aria-hidden]) { display: none; }
+.people.has-film .person .lede { position: absolute; inset: calc(50% + 9vw) var(--gutter) auto; max-width: none; }
+/* The two-line films, on the same screens as in film.js. */
+@media (max-width: 37.49rem) and (orientation: portrait) { .people.has-film .person .lede { top: calc(50% + 23vw); } }
 .word { display: inline-block; white-space: nowrap; }
 .flip i { display: inline-block; font-style: normal; transform-origin: 50% 100%; }
 .halves { position: relative; }
@@ -72,8 +91,9 @@
 .board__name { font-size: var(--text-2xl); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; }
 @media (min-width: 45.01rem) and (max-width: 63.9rem) { .board ul { gap: var(--space-md); } .board li { padding: var(--space-lg); } .board__name { font-size: var(--text-xl); } }
 
-/* Captions that lie on the mirror under a shot get a dark base to read against. */
-.beat--first, .beat--under { background: linear-gradient(transparent 68%, rgb(0 0 0 / 0.72) 84%, var(--color-black)); }
+/* Captions under a shot: its reflection has fallen to black before the words begin. */
+.beat--first, .beat--under { max-width: none; padding-top: 5.5rem; background: linear-gradient(transparent, rgb(0 0 0 / 0.9) 4.25rem, var(--color-black) 5.5rem); }
+@media (min-aspect-ratio: 1/1) { .beat--first { padding-top: 3.5rem; background: linear-gradient(transparent, rgb(0 0 0 / 0.9) 2.75rem, var(--color-black) 3.5rem); } }
 /* A phone held sideways: captions beside the picture, or one line under it. Same limit as `short` in home.js. */
 @media (orientation: landscape) and (max-height: 32rem) {
   .beat h2 b { font-size: 5.5rem; }
@@ -89,9 +109,9 @@
 
 @media (max-width: 45rem) {
   .works ul { grid-template-columns: minmax(0, 1fr); }
-  .work a { min-height: 21rem; padding: var(--space-lg) 0 0 var(--space-lg); }
-  .work__art { flex-basis: 42%; }
-  .work--plain a { padding-right: var(--space-lg); min-height: 0; }
+  .figures { gap: var(--space-sm); }
+  .figures .lede { font-size: var(--text-sm); }
+  .service { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-md); }
   .ink--wide { display: none; }
   .ink--tall { display: block; }
   .person h3:not(.sr) { font-size: 17.5vw; }
@@ -99,13 +119,14 @@
   .board li:nth-child(n):nth-child(n) { grid-column: 1 / -1; min-height: 9rem; padding: var(--space-lg); }
   .field { --len: 640svh; }
   .beat { gap: var(--space-sm); }
-  .beat--first { padding-bottom: 5.5rem; background: linear-gradient(transparent 52%, rgb(0 0 0 / 0.8) 68%, var(--color-black) 82%); }
+  .beat--first { padding-bottom: 5.5rem; }
   .beat--first .lede { font-size: var(--text-md); color: var(--color-paper); }
   .beat h2 b { font-size: 6.5rem; }
 }
 /* The entrance starts from black, so the finished logo must not flash first. */
 @media (prefers-reduced-motion: no-preference) { html.js:not(.no-film) .field picture { visibility: hidden; } html.js:not(.no-film) .field:not(.is-live) .beat--first { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
+  .service img { transition: none; }
   .field, .people { height: auto; }
   .field .pin, .people .pin { height: auto; overflow: visible; }
   .field canvas { display: none; }
@@ -113,7 +134,6 @@
   .field:not(.is-live) .beat:not(.beat--first) { visibility: visible; }
   .beat { position: relative; inset: auto; padding-block: var(--space-xl); }
   .person { position: relative; padding-block: var(--space-2xl); }
-  .work .poster img { transition: none; }
 }
 @media (scripting: none) {
   .field, .people { height: auto; }

@@ -26,19 +26,20 @@ function measure(rows, bw, bh) {
   return { rows, ink, tall, GAP, rtl, tight, k: Math.min(bw / Math.max(...ink.map((k) => k.w)), bh / tall) };
 }
 
-let size = 0, crowded = 0; // crowded: an on-screen keyboard leaves the name no room below the spheres
+let size = 0, crowded = 0, push = 0; // crowded: an on-screen keyboard leaves the name no room below the spheres. push: how far a wide picture moves down, so they hang clear of the question
 function stand() {
   const p = pin.getBoundingClientRect(), W = canvas.clientWidth, H = svg.clientHeight || p.height, v = visualViewport, tall = W < H;
-  const open = v && v.scale < 1.01 ? v.offsetTop + v.height - p.top - 14 : Infinity, line = Math.min(H * (tall ? 0.76 : 0.86), open), under = ask.offsetTop + ask.offsetHeight + 20;
+  const open = v && v.scale < 1.01 ? v.offsetTop + v.height - p.top - 14 : Infinity, line = Math.min(H * (tall ? 0.76 : 0.86), open), under = ask.offsetTop + ask.offsetHeight;
+  push = tall ? 0 : Math.max(0, under + 12 - H * 0.365); pin.style.setProperty('--push', `${push}px`);
   // Below the row of spheres, or, when a keyboard is up, straight below the question.
-  const row = H * (tall ? 0.5 + PLACE + 0.56 * 0.12 : 0.5) + (tall ? 0 : Math.max(H, W * 9 / 16) * 0.12), room = line - Math.max(row, under);
+  const row = H * (tall ? 0.5 + PLACE + 0.56 * 0.12 : 0.62) + push, room = line - Math.max(row, under);
   crowded = room < 70 ? 1 : 0;
-  const { rows, ink, tall: high, GAP, rtl, tight, k } = layouts(name || 'TOGETHER').map((rows) => measure(rows, W * (tall ? 0.88 : 0.8), Math.max(48, crowded ? line - under : room))).reduce((a, b) => (b.k > a.k ? b : a));
+  const { rows, ink, tall: inkHigh, GAP, rtl, tight, k } = layouts(name || 'TOGETHER').map((rows) => measure(rows, W * (tall ? 0.88 : 0.8), Math.max(48, crowded ? line - under : room))).reduce((a, b) => (b.k > a.k ? b : a));
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.transformOrigin = `50% ${line}px`;
   const set = (id, y1, y2) => { const g = svg.querySelector(id); g.setAttribute('y1', y1); g.setAttribute('y2', y2); };
-  set('#lit', line - high * k, line); set('#fade', line, line + Math.min(high * k * 0.55, H - line + 40));
+  set('#lit', line - inkHigh * k, line); set('#fade', line, line + Math.min(inkHigh * k * 0.55, H - line + 40));
   types.forEach((g, mirror) => {
-    let y = line - high * k;
+    let y = line - inkHigh * k;
     g.replaceChildren(...rows.map((row, i) => {
       const t = document.createElementNS('http://www.w3.org/2000/svg', 'text'); y += ink[i].up * k;
       t.textContent = row; t.setAttribute('x', W / 2 + ink[i].off * k); t.setAttribute('y', y);
@@ -63,7 +64,7 @@ function show() {
   ask.style.opacity = 1 - gone; ask.style.transform = `translateY(${-gone * 40}px)`; ask.style.pointerEvents = gone > 0.5 ? 'none' : '';
   meet.style.opacity = hello; meet.style.transform = `translateY(${(1 - hello) * 30}px)`;
   svg.style.scale = 1 + ease(t) * 0.05;
-  film?.draw(0, at, { dim: crowded * 0.8, ...(canvas.clientWidth < canvas.clientHeight && { y: PLACE }) });
+  film?.draw(0, at, { dim: crowded * 0.8, y: canvas.clientWidth < canvas.clientHeight ? PLACE : push / canvas.clientHeight });
 }
 const lit = () => (name ? READY : 0);
 function glide() { const to = lit(); lift += (to - lift) * 0.06; if (Math.abs(to - lift) < 0.002) { lift = to; gliding = 0; } else gliding = requestAnimationFrame(glide); show(); }
